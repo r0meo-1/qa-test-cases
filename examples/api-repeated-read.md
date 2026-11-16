@@ -1,12 +1,12 @@
 # QA documentation sample — API repeated-read regression
 
-Prepared for Roman Neklyudov's QA portfolio, 21 September 2026. AI-assisted documentation based on an inspected public code change. This is a test-suite defect in a demonstration project, not a production payment incident.
+Prepared for Roman Neklyudov's QA portfolio on 21 September 2026; status reviewed on 16 November 2026. This case documents a test-suite defect in a demonstration project. Code, automated checks and documentation were prepared with substantial AI assistance.
 
 ## Bug report: repeated-read check performs only one request
 
 **Component:** Postman collection, Idempotency folder.
 **Suggested severity:** Medium — false confidence in test coverage; no demonstrated production loss.
-**Status:** Fix proposed in [PR #1](https://github.com/r0meo-1/api-automation-tests/pull/1); merge and deployment are not claimed.
+**Status:** Fixed in [PR #1](https://github.com/r0meo-1/api-automation-tests/pull/1), merged into `main` on 22 September 2026 at 14:31 UTC. Merge commit: [`3e22b0afb47f4e44c32249d8943d37af959b4c2c`](https://github.com/r0meo-1/api-automation-tests/commit/3e22b0afb47f4e44c32249d8943d37af959b4c2c). This is a repository merge, not a claim of production deployment.
 **Reviewed fix:** `2701f79b03461205bb00aa840b874a10f46e2494`.
 
 **Preconditions:** Original collection from the PR's base revision; Newman; an isolated HTTP stub for `/posts/2`. First response: HTTP 200 with `{ "id": 2, "title": "same" }`. Configure a potential second response with the same ID and a changed title.
@@ -21,7 +21,7 @@ Prepared for Roman Neklyudov's QA portfolio, 21 September 2026. AI-assisted docu
 
 **Expected behavior:** Two independent GET requests are sent. Both must succeed and their complete JSON bodies must match for this static resource. A changed body, HTTP error or disconnected second request must fail the collection.
 
-**Evidence:** The [PR diff](https://github.com/r0meo-1/api-automation-tests/pull/1/files) shows the original single-response assertion and the added second request. It also includes a local HTTP test harness that counts requests and covers four modes. The PR records [CI run 35608857022](https://github.com/r0meo-1/api-automation-tests/actions/runs/35608857022). This document was prepared from source review; it does not claim a new local test execution today.
+**Evidence:** The [PR diff](https://github.com/r0meo-1/api-automation-tests/pull/1/files) shows the original single-response assertion and the added second request. It also includes a local HTTP test harness that counts requests and covers four modes. [CI run 35608857022](https://github.com/r0meo-1/api-automation-tests/actions/runs/35608857022) completed successfully on the reviewed fix SHA. The [16 November 2026 API CI run](https://github.com/r0meo-1/api-automation-tests/actions/runs/43890995367) also completed successfully on `08ac238d6b42693587ebbd242187575a518ef260`. These GitHub records were checked on 16 November 2026. No new local test execution is reported by this documentation update.
 
 ## Test case: detect a changed second response
 
@@ -52,5 +52,7 @@ Unchecked boxes are a reusable execution template, not a report of a completed r
 ## Interview explanation
 
 The original check tested a property of one response, although its name promised repeated reads. The fix makes the required second request and compares the whole body. Controlled failures demonstrate that the check can detect defects, while the stable case checks that valid behavior still passes.
+
+The folder name `Idempotency` is historical: GET idempotency concerns its effect on server state, not a promise that response bodies never change. Full-body equality is appropriate here because the test uses a static resource.
 
 This does not prove payment idempotency, booking persistence or consistency of an API whose resource is expected to change. A real payment test needs a payment-specific contract, isolated test data, a sandbox and assertions on the number and state of created transactions.

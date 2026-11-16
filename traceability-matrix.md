@@ -19,4 +19,6 @@
 
 ## Подтверждённый пример
 
-[Дефект API-проверки](examples/api-repeated-read.md) связан с [PR API #1](https://github.com/r0meo-1/api-automation-tests/pull/1). PR открыт; его изменения не следует считать содержимым main до merge.
+[Дефект API-проверки](examples/api-repeated-read.md) связан с [PR API #1](https://github.com/r0meo-1/api-automation-tests/pull/1), объединённым в `main` 22 сентября 2026 года. Merge commit: [`3e22b0afb47f4e44c32249d8943d37af959b4c2c`](https://github.com/r0meo-1/api-automation-tests/commit/3e22b0afb47f4e44c32249d8943d37af959b4c2c). Указанный в кейсе [CI run 35608857022](https://github.com/r0meo-1/api-automation-tests/actions/runs/35608857022) завершился успешно на SHA исправления `2701f79b03461205bb00aa840b874a10f46e2494`.
+
+Статус сверен 16 ноября 2026 года. Кейс подготовлен с существенной помощью AI. Ссылки фиксируют merge и результаты CI; проверка production не входит в этот кейс.
